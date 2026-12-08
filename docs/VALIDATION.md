@@ -82,3 +82,5 @@ python3 tests/package.test.py
 ```
 
 证据保存在 `artifacts/site/results.json`、案例导出文件和桌面 / 移动截图中。测试使用 Linux Chrome；没有新增其他平台的实机验证，也没有把合成测试计作外部用户试用。
+
+公开部署验证：GitHub Actions 构建和部署成功；[公开首页](https://jinjinhong.github.io/labeldelta/?lang=zh) 可访问，首页、工具和下载文件与本地构建逐字节一致。在线点击进入示例、查看原图叠加、导出 JSON，以及移动端布局均已实测。线上结果保存在 `artifacts/site/live-verification.json`。网页加载速度与访问可用性仍取决于访问者网络和托管服务。

@@ -33,7 +33,10 @@ const server = http.createServer((req, res) => {
     ctx.on('request', r => { if (/^https?:/.test(r.url())) requests.push({ url: r.url(), method: r.method() }); });
     const page = await ctx.newPage();
     async function check(name, fn) { await fn(); checks.push({ name, passed: true }); console.log('PASS', name); }
-    async function ready() { await page.waitForFunction(() => document.querySelector('#nav-changes').textContent === '4' && document.querySelector('#progress').hidden); }
+    async function ready() {
+      // A remote navigation may still be on the entry page when polling starts.
+      await page.waitForFunction(() => document.querySelector('#nav-changes')?.textContent === '4' && document.querySelector('#progress')?.hidden);
+    }
     async function saveDownload(selector, name) {
       const next = page.waitForEvent('download'); await page.locator(selector).click();
       const download = await next, file = path.join(out, name); await download.saveAs(file); return file;
