@@ -4,6 +4,14 @@
 
 双击一个 HTML 文件，检查标注数据、查看版本变化、导出报告。无需安装 Python、Node、数据库或服务器。
 
+## Demo / 动画演示
+
+![LabelDelta live demo: load synthetic data, inspect an out-of-bounds box, compare annotations side by side, and export an offline report](docs/images/demo.gif)
+
+加载示例 → 检查越界框 → 查看原图叠加 → 对比框与类别变化 → 导出独立报告。
+
+Recorded from the actual offline app using **synthetic images and annotations**. This demonstrates structure and geometry checks, not semantic label verification. [View a static screenshot / 查看静态截图](docs/images/overview.png).
+
 ## Start / 开始
 
 **[Download v0.1.0 / 下载预览版](https://github.com/jinjinhong/labeldelta/releases/tag/v0.1.0)**
@@ -15,8 +23,6 @@
 下载便携包并解压，双击 `START_HERE.html` 即可使用。也可以下载单独的 `LabelDelta.html`，直接在浏览器中打开。GitHub 的源码预览页面不会直接运行这个工具。
 
 If you cloned or downloaded this source repository, open `dist/LabelDelta.html` locally. No build or package installation is needed to use the app.
-
-![LabelDelta overview with synthetic example data](docs/images/overview.png)
 
 - Audit COCO detection JSON, optionally with image files.
 - Audit YOLO detection labels with matching image files and optional `classes.txt`.
@@ -60,6 +66,8 @@ npm run package
 ```
 
 Browser tests default to `/usr/bin/google-chrome`. Set `LABELDELTA_BROWSER` to another compatible Chromium executable. Automated browser verification performed on Linux Chrome; Windows/macOS/Edge/Safari were not tested.
+
+To regenerate the README animation, install FFmpeg and run `node scripts/record-demo.cjs` with the development dependencies available. It captures the real offline UI using only the built-in synthetic example and writes `docs/images/demo.gif`.
 
 ## Documentation
 
