@@ -1,0 +1,13 @@
+{
+  "name": "labeldelta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline object-detection dataset audit and annotation comparison",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/core.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "package": "python3 scripts/package.py"
+  },
+  "devDependencies": { "playwright": "1.58.2" }
+}

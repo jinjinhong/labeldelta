@@ -1,0 +1,29 @@
+{
+  "images": [
+    {
+      "id": 1,
+      "file_name": "sample.png",
+      "width": 240,
+      "height": 160
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "car"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        38,
+        40,
+        60,
+        50
+      ]
+    }
+  ]
+}

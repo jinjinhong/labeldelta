@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LabelDelta — Offline dataset audit</title>
+  <!-- STYLE -->
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="LabelDelta home"><span class="brand-mark">Δ</span><span>LabelDelta<small>DATASET WORKBENCH</small></span></a>
+    <div class="side-label" data-i18n="workspace">工作空间</div>
+    <nav aria-label="Primary">
+      <button class="nav active" data-tab="overview"><span>▦</span><b data-i18n="overview">概览与导入</b></button>
+      <button class="nav" data-tab="issues"><span>◎</span><b data-i18n="issues">检查问题</b><em id="nav-issues">0</em></button>
+      <button class="nav" data-tab="compare"><span>⇄</span><b data-i18n="compare">版本对比</b><em id="nav-changes">0</em></button>
+      <button class="nav" data-tab="guide"><span>?</span><b data-i18n="guide">使用与边界</b></button>
+    </nav>
+    <div class="local-card"><div class="shield">◇</div><strong data-i18n="localTitle">数据留在你的电脑</strong><p data-i18n="localCopy">离线运行，无账号。仅在内存中读取你选择的文件。</p></div>
+    <div class="side-foot">v0.1.0 · Preview<br><span data-i18n="sideNote">检查结构，理解变化。</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span class="breadcrumb">WORKSPACE <span>/</span> <b id="page-title">概览与导入</b></span><div class="top-actions"><span class="offline-badge" data-i18n="offline">离线就绪</span><button id="language" class="button compact">English</button></div></header>
+    <div class="content">
+      <div id="toast" role="status" aria-live="polite" hidden></div>
+      <div id="progress" class="progress" hidden><div><strong id="progress-text"></strong><span data-i18n="working">正在本地处理，原文件不会改变。</span></div><button id="cancel" class="button" data-i18n="cancel">取消</button></div>
+      <section id="tab-overview" class="tab">
+        <div class="page-heading"><div><div class="eyebrow">AUDIT BEFORE YOU TRAIN</div><h1 data-i18n="headline">让标注问题，提前出现。</h1><p data-i18n="subtitle">检查检测数据的结构与几何约束，逐张查看两版标注的变化。</p></div><button id="load-demo" class="button primary" data-i18n="demo">体验内置示例</button></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="section-line"><h2 data-i18n="datasets">数据集</h2><span data-i18n="datasetHint">只检查一版也可以；加入 B 后可比较。</span></div>
+        <div class="dataset-grid" id="dataset-cards"></div>
+        <div class="workflow-note"><span class="note-icon">i</span><p data-i18n="workflowNote">COCO 可单独检查 JSON；加入图片后才能验证文件与尺寸。YOLO 需要图片目录，空标签可表示背景图。</p></div>
+        <div class="lower-grid">
+          <section class="panel"><div class="panel-head"><h2 data-i18n="classDistribution">类别分布</h2><span id="class-source">A</span></div><div id="class-chart" class="chart"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-i18n="export">导出与交付</h2><span class="tag">LOCAL</span></div><p data-i18n="exportCopy">生成可独立打开的检查报告，或把问题清单交给标注与研发同事。</p><div class="export-buttons"><button id="export-html" class="button" data-i18n="htmlReport" disabled>HTML 报告</button><button id="export-json" class="button" data-i18n="jsonReport" disabled>JSON 结果</button><button id="export-csv" class="button" data-i18n="csvReport" disabled>CSV 问题清单</button><button id="export-diff" class="button" data-i18n="diffReport" disabled>CSV 变化清单</button></div><small data-i18n="exportNote">导出不含原图。报告包含文件名和标注内容，请按需分享。</small></section>
+        </div>
+      </section>
+      <section id="tab-issues" class="tab" hidden>
+        <div class="page-heading"><div><div class="eyebrow">STRUCTURE & GEOMETRY</div><h1 data-i18n="issues">检查问题</h1><p data-i18n="issueSubtitle">错误需要修复；提醒需要结合你的数据规范判断。</p></div></div>
+        <div class="filterbar"><label><span data-i18n="dataset">数据集</span><select id="issue-slot"><option value="A">A</option><option value="B">B</option></select></label><label><span data-i18n="severity">级别</span><select id="issue-severity"><option value="all" data-i18n="all">全部</option><option value="error" data-i18n="error">错误</option><option value="warning" data-i18n="warning">提醒</option><option value="info" data-i18n="info">信息</option></select></label><label class="search-label"><span data-i18n="search">搜索</span><input id="issue-search" type="search" placeholder="文件名 / 检查类型" data-placeholder="searchPlaceholder"></label><span id="issue-count" class="count"></span></div>
+        <div id="issue-verification" class="notice"></div>
+        <div class="panel table-wrap"><table><thead><tr><th data-i18n="severity">级别</th><th data-i18n="file">文件</th><th data-i18n="check">检查</th><th data-i18n="detail">说明</th><th data-i18n="action">操作</th></tr></thead><tbody id="issue-body"></tbody></table><div id="issue-empty" class="empty"></div><div class="pagination" id="issue-pagination"></div></div>
+      </section>
+      <section id="tab-compare" class="tab" hidden>
+        <div class="page-heading"><div><div class="eyebrow">A / B ANNOTATION REVIEW</div><h1 data-i18n="compareHeadline">变化，有迹可循。</h1><p data-i18n="compareSubtitle">以相对图片路径配对，再用 IoU 匹配检测框。重排 ID 不会产生伪变化。</p></div><button id="run-compare" class="button primary" data-i18n="runCompare" disabled>运行版本对比</button></div>
+        <div class="filterbar compare-settings"><label>IoU <input id="iou" type="number" min="0.01" max="1" step="0.05" value="0.5"></label><label><span data-i18n="tolerance">坐标容差 / px</span><input id="tolerance" type="number" min="0" max="100" step="0.1" value="0.5"></label><label class="search-label"><span data-i18n="search">搜索</span><input id="change-search" type="search" data-placeholder="changePlaceholder" placeholder="文件名 / 变化类型"></label><button id="export-diff-2" class="button" data-i18n="diffReport" disabled>CSV 变化清单</button></div>
+        <div id="compare-summary" class="notice"></div>
+        <div class="panel table-wrap"><table><thead><tr><th data-i18n="changeType">变化</th><th data-i18n="file">文件</th><th data-i18n="detail">说明</th><th>IoU</th><th data-i18n="action">操作</th></tr></thead><tbody id="change-body"></tbody></table><div id="change-empty" class="empty"></div><div class="pagination" id="change-pagination"></div></div>
+      </section>
+      <section id="tab-guide" class="tab" hidden><div class="page-heading"><div><div class="eyebrow">A SMALL, HONEST TOOL</div><h1 data-i18n="guide">使用与边界</h1></div></div><div id="guide-content"></div></section>
+      <footer><span>LabelDelta <span class="muted">/</span> Offline by design.</span><span data-i18n="footer">读取 · 检查 · 对比 · 导出</span></footer>
+    </div>
+  </main>
+  <dialog id="preview-dialog"><div class="dialog-head"><div><span class="eyebrow" data-i18n="visualReview">标注复核</span><h2 id="preview-title"></h2></div><button id="close-preview" class="button" data-i18n="close">关闭</button></div><div class="preview-grid"><div><div class="preview-label">A <span class="legend a"></span></div><canvas id="canvas-A"></canvas><p id="preview-A"></p></div><div><div class="preview-label">B <span class="legend b"></span></div><canvas id="canvas-B"></canvas><p id="preview-B"></p></div></div><p class="muted" data-i18n="previewNote">显示的是标注框；软件不会判断框内目标是否真实存在。原图不可用时显示坐标网格。</p></dialog>
+  <!-- CORE -->
+  <!-- DEMO -->
+  <!-- APP -->
+</body>
+</html>

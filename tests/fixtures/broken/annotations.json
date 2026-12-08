@@ -1,0 +1,1 @@
+{"images": [{"id": 1, "file_name": "a.png", "width": 200, "height": 160}, {"id": 2, "file_name": "missing.png", "width": 240, "height": 160}, {"id": 3, "file_name": "bad.jpg", "width": 240, "height": 160}], "categories": [{"id": 1, "name": "car"}], "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [190, 20, 30, 40]}]}
