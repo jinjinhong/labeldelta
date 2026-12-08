@@ -12,7 +12,7 @@ class ReleaseTests(unittest.TestCase):
     def test_whitelist_and_checkout(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for name in ('src', 'scripts', 'tests', 'docs', 'examples', 'dist', 'private-validation', 'node_modules', 'artifacts'):
+            for name in ('src', 'scripts', 'tests', 'docs', 'examples', 'website', '.github', 'dist', 'private-validation', 'node_modules', 'artifacts', '_site'):
                 (root / name).mkdir()
             shutil.copy(ROOT / 'scripts/package.py', root / 'scripts/package.py')
             for name in ('README.md', 'LICENSE', '.gitignore'):
@@ -21,7 +21,9 @@ class ReleaseTests(unittest.TestCase):
             (root / 'package.json').write_text(json.dumps({'version': '0.1.0'}))
             (root / 'package-lock.json').write_text('{}')
             (root / 'dist/LabelDelta.html').write_text('<html>test</html>')
-            for name in ('private-validation', 'node_modules', 'artifacts'):
+            (root / 'website/index.html').write_text('<html>Public project page</html>')
+            (root / '.github/example.yml').write_text('name: public workflow')
+            for name in ('private-validation', 'node_modules', 'artifacts', '_site'):
                 (root / name / 'DO_NOT_SHIP.txt').write_text('sensitive')
             def build(url='', label='Support'):
                 (root / 'release-settings.json').write_text(json.dumps({'checkoutUrl': url, 'checkoutLabel': label}))
@@ -32,6 +34,9 @@ class ReleaseTests(unittest.TestCase):
                 with zipfile.ZipFile(archive) as z:
                     self.assertFalse(any('DO_NOT_SHIP' in x for x in z.namelist()))
                     self.assertIsNone(z.testzip())
+                    if archive.name.endswith('-source.zip'):
+                        self.assertIn('website/index.html', z.namelist())
+                        self.assertIn('.github/example.yml', z.namelist())
             self.assertNotEqual(build('javascript:alert(1)').returncode, 0)
             self.assertNotEqual(build('https://user:pass@example.com').returncode, 0)
             self.assertEqual(build('https://example.com/product?a=1&b=2', '<Buy>').returncode, 0)

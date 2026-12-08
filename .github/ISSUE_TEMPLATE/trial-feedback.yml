@@ -1,0 +1,49 @@
+name: Trial feedback / 试用反馈
+description: Tell us what happened during a real annotation review.
+title: '[Trial] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What did you need to review, and did LabelDelta help? Chinese or English is welcome.
+        This is a public issue. Please use synthetic examples and omit company images, customer data and private paths.
+        这里是公开反馈，请用合成样例说明问题，不要提交业务数据或内部路径。
+  - type: textarea
+    id: task
+    attributes:
+      label: Your task / 这次要解决什么问题
+      description: What changed in your dataset, and how would you normally review it?
+      placeholder: 'Example: I received revised YOLO labels and normally compare selected images manually.'
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did you try? / 试用结果
+      options:
+        - Built-in synthetic example only / 只试了内置示例
+        - Own data, completed a review / 自己的数据，完成复核
+        - Own data, blocked before completion / 自己的数据，中途卡住
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Useful step or blocker / 有用的步骤或卡点
+      description: Include format and approximate size if relevant. No private files are needed.
+    validations:
+      required: true
+  - type: dropdown
+    id: reuse
+    attributes:
+      label: Reuse / 后续使用
+      options:
+        - Not sure yet / 还不确定
+        - Already used it on another batch / 已用于另一个批次
+        - Would try it on the next batch / 下个批次愿意再试
+        - No reason to use it again / 暂无再次使用的理由
+  - type: textarea
+    id: next
+    attributes:
+      label: What would make it useful again? / 哪个改进能让你继续使用
+      description: Optional. A concrete repeated task is more helpful than a feature list.

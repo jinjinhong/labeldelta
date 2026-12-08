@@ -32,7 +32,7 @@ portable = [(OUT / 'START_HERE.html', 'START_HERE.html'), (OUT / 'LabelDelta.htm
 portable.append((ROOT / 'docs' / 'USER_GUIDE.md', 'README.md'))
 files = [archive(f'LabelDelta-{VERSION}-portable.zip', portable)]
 source = [(ROOT / p, p) for p in ['README.md', 'LICENSE', 'package.json', 'package-lock.json', '.gitignore', 'release-settings.json']]
-for folder in ['src', 'scripts', 'tests', 'docs', 'examples']:
+for folder in ['src', 'scripts', 'tests', 'docs', 'examples', 'website', '.github']:
     source += [(p, p.relative_to(ROOT).as_posix()) for p in (ROOT / folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
 source.append((ROOT / 'dist' / 'LabelDelta.html', 'dist/LabelDelta.html'))
 files.append(archive(f'LabelDelta-{VERSION}-source.zip', source))

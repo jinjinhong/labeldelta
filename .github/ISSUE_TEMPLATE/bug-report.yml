@@ -1,0 +1,30 @@
+name: Bug report / 问题报告
+description: Report an import, comparison, display or export problem.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Chinese or English is welcome. This issue is public: use a minimal synthetic reproduction, not proprietary datasets or private paths.
+        请提供最小合成复现，避免上传业务数据、公司图片或内部路径。
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 使用环境
+      placeholder: 'Chrome version, operating system, online example or downloaded HTML, release version if known'
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Include format, folder layout and the smallest synthetic example if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual result / 预期和实际结果
+      description: Include the error message or unexpected comparison, with private filenames removed.
+    validations:
+      required: true

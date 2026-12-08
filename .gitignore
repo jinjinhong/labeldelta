@@ -2,6 +2,7 @@ node_modules/
 artifacts/
 private-validation/
 release/
+_site/
 DELIVERY.html
 __pycache__/
 *.pyc

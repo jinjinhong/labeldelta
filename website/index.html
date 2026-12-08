@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two COCO or YOLO detection annotation versions, review box and class changes, and export an offline report. Free, open source, no dataset uploads.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:title" content="LabelDelta — What changed in your annotations?">
+  <meta property="og:description" content="Review COCO / YOLO annotation rework in your browser. Try a synthetic example, then download the offline tool.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jinjinhong.github.io/labeldelta/">
+  <meta property="og:image" content="https://jinjinhong.github.io/labeldelta/assets/overlay.png">
+  <meta name="build-revision" content="BUILD_REVISION">
+  <link rel="canonical" href="https://jinjinhong.github.io/labeldelta/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <title>LabelDelta — Review COCO & YOLO annotation changes</title>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="./" aria-label="LabelDelta home"><img src="favicon.svg" width="36" height="36" alt=""><span>LabelDelta</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#case" data-zh="复核案例">The case</a>
+      <a href="#scope" data-zh="适用范围">Scope</a>
+      <a href="https://github.com/jinjinhong/labeldelta">GitHub</a>
+      <button id="language" type="button" aria-label="Switch to Chinese" hidden>中文</button>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow" data-zh="COCO / YOLO · 标注返工复核">COCO / YOLO · ANNOTATION REVIEW</p>
+        <h1><span data-zh="标注改完了。">Labels revised.</span><br><span class="accent" data-zh="具体改了哪里？">What changed?</span></h1>
+        <p class="lead" data-zh="比较前后两版检测标注，查看框和类别的变化，找出结构与几何问题，再导出一份可转交的复核报告。">Compare two detection annotation versions. Inspect box and class changes, catch structural and geometry issues, and export a report for your next review.</p>
+        <div class="actions">
+          <a class="button primary" data-demo href="app.html?lang=en#demo" data-zh="直接体验合成示例">Try the synthetic example</a>
+          <a class="button secondary" href="LabelDelta.html" download="LabelDelta.html" data-zh="下载离线 HTML">Download offline HTML</a>
+        </div>
+        <p class="quiet" data-zh="无需注册、安装或上传数据。免费开源。">No account, installation or dataset upload. Free and open source.</p>
+        <p class="small" data-zh="示例会自动完成检查和对比。完整数据复核建议使用桌面浏览器。">The example opens with its audit and comparison ready. Use a desktop browser for full dataset review.</p>
+      </div>
+      <figure class="hero-figure">
+        <div class="figure-bar"><span data-zh="两版标注，并排查看">Two versions, side by side</span><span class="synthetic" data-zh="合成数据">SYNTHETIC DATA</span></div>
+        <a href="assets/overlay.png" aria-label="View full-size application screenshot"><img src="assets/overlay.png" width="1440" height="1080" alt="LabelDelta showing two annotation versions on synthetic road images" data-alt-zh="LabelDelta 在合成道路图片上并排显示两版标注"></a>
+        <figcaption data-zh="真实工具截图。示例中的改动用于展示复核流程，不代表改动正确。">Actual application screenshot. Example edits illustrate review, not verified improvements.</figcaption>
+      </figure>
+    </section>
+
+    <div class="use-line"><div class="wrap"><strong data-zh="适合谁？">Who is this for?</strong><span data-zh="收到一批返工标注、需要检查交付改动的算法工程师与小团队。">Engineers and small teams reviewing a revised batch of detection annotations.</span></div></div>
+
+    <section id="case" class="wrap section">
+      <div class="section-heading"><div><p class="eyebrow" data-zh="一个可核对的案例">A CASE YOU CAN CHECK</p><h2 data-zh="一次返工，四项变化，一个越界错误。">One revision. Four changes. One out-of-bounds error.</h2></div><p data-zh="这是内置合成示例的预期结果。你可以在工具中逐项核对，再导出相同结果。">These are the expected results of the built-in synthetic example. Inspect each change in the tool, then export the evidence.</p></div>
+      <div class="case-summary"><span><b>A</b> <span data-zh="原始版：2 张图 / 3 个框">Baseline: 2 images / 3 boxes</span></span><span><b>B</b> <span data-zh="返工版：3 张图 / 5 个框">Revision: 3 images / 5 boxes</span></span><span data-zh="默认 IoU 0.5 · 坐标容差 0.5 px">Default IoU 0.5 · Tolerance 0.5 px</span></div>
+      <p class="mobile-hint" data-zh="左右滑动表格，查看完整改动和复核建议。">Swipe the table to read all changes and review notes.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Expected changes in the synthetic case">
+        <table>
+          <thead><tr><th data-zh="图片">Image</th><th data-zh="实际改动">What changed</th><th data-zh="如何复核">What to review</th></tr></thead>
+          <tbody>
+            <tr><td><code>scene_001.png</code><span class="change" data-zh="框位移">Box moved</span></td><td data-zh="car 框的 x 从 110 变为 120，向右移动 10 px。">The car box moves right by 10 px: x changes from 110 to 120.</td><td data-zh="并排查看图片和框，确认改动是否符合标注要求。">Inspect the overlay and decide whether the edit meets your annotation rules.</td></tr>
+            <tr><td><code>scene_001.png</code><span class="change" data-zh="类别变化">Class changed</span></td><td><code>person → cyclist</code></td><td data-zh="软件报告名称变化；目标究竟属于哪类，仍需人工判断。">The tool reports the class-name change. You still decide which class is correct.</td></tr>
+            <tr class="error-row"><td><code>scene_002.png</code><span class="change" data-zh="新增框">Box added</span></td><td data-zh="新增框 x = 610，宽 60；图片宽 640，右侧超出 30 px。">The new box has x = 610 and width = 60. It extends 30 px beyond the 640 px image.</td><td data-zh="在 B 的错误清单中查看红色越界框，按项目规范修正。">Find the red box in B's error list and resolve it against your project rules.</td></tr>
+            <tr><td><code>scene_003.png</code><span class="change" data-zh="新增图片">Image added</span></td><td data-zh="B 新增一张图片，其中有一个 person 框。">B adds one image containing a person box.</td><td data-zh="确认新图是否属于本次交付范围。">Confirm that the new image belongs in this delivery.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" data-zh="新增图片计为一项变化，不再把其中的框重复计为新增框。“四项变化”不等于“四个错误”，每项改动是否合理仍需复核。">An added image counts as one change; its boxes are not counted again. Four changes do not mean four errors: each edit still needs review.</p>
+      <div class="case-bottom"><a class="text-link" data-demo href="app.html?lang=en#demo" data-zh="在工具中核对这四项变化">Inspect these four changes in the tool</a><a class="text-link" href="https://github.com/jinjinhong/labeldelta/blob/main/docs/REWORK_REVIEW.md" data-zh="阅读逐步操作与结论说明">Read the step-by-step review</a></div>
+    </section>
+
+    <section class="workflow-band">
+      <div class="wrap section">
+        <div class="section-heading"><div><p class="eyebrow" data-zh="从接收到交付">FROM DELIVERY TO REVIEW</p><h2 data-zh="把检查结果，变成下一次沟通的依据。">Give the next review something concrete.</h2></div></div>
+        <ol class="workflow">
+          <li><h3 data-zh="导入两版标注">Open both versions</h3><p data-zh="A 放原始版，B 放返工版。保留图片相对路径，分别运行检查。">Use A for the baseline and B for the revision. Preserve relative image paths and audit both.</p></li>
+          <li><h3 data-zh="检查错误与改动">Inspect issues and edits</h3><p data-zh="先看 B 的错误，再查看变化清单和图片叠加。对不确定的匹配保留人工判断。">Review B's errors, then examine changes and overlays. Check uncertain matches yourself.</p></li>
+          <li><h3 data-zh="导出复核依据">Export the evidence</h3><p data-zh="用 HTML 报告记录检查结果，用 CSV 变化清单继续沟通。导出文件不包含原图。">Keep an HTML report and a CSV change list for follow-up. Source images are not included.</p></li>
+        </ol>
+        <div class="recording"><div><strong data-zh="先看一遍真实操作">Watch the actual workflow</strong><p data-zh="约 30 秒，使用相同的合成示例。点击后才加载动画。">About 30 seconds, using the same synthetic example. The animation loads only when requested.</p></div><button class="button secondary" id="toggle-demo" type="button" aria-expanded="false" aria-controls="recording-player" hidden data-zh="播放操作演示">Play the walkthrough</button><noscript><a href="assets/demo.gif">View animation</a></noscript></div>
+        <div id="recording-player" hidden><img id="recording-image" width="1280" height="960" alt="Recorded LabelDelta audit, comparison and report export" data-alt-zh="LabelDelta 检查、版本对比与报告导出的录屏"></div>
+      </div>
+    </section>
+
+    <section id="scope" class="wrap section scope">
+      <div><p class="eyebrow" data-zh="先确认是否适合你的任务">CHECK THE FIT</p><h2 data-zh="检查覆盖到哪里？">What does the check cover?</h2><p data-zh="面向 COCO / YOLO 的二维检测框。当前预览版完整可用。">For COCO / YOLO 2D detection boxes. The current preview is fully usable.</p><a class="text-link" href="https://github.com/jinjinhong/labeldelta#limits-and-matching" data-zh="查看容量限制与匹配方法">Read limits and matching rules</a></div>
+      <div class="scope-details">
+        <article><h3 data-zh="可直接检查">Checks you can run</h3><p data-zh="格式、类别引用、框坐标与越界、缺图或坏图、尺寸不符，以及字节完全相同的图片。">Format, category references, invalid or out-of-bounds boxes, missing or corrupt images, dimension mismatches, and byte-identical images.</p></article>
+        <article><h3 data-zh="仍需你判断">Decisions that stay with you</h3><p data-zh="是否漏标、类别是否真实正确、画面是否清晰、模型效果是否提升。几何检查通过不能证明标注正确。">Missed objects, semantic class correctness, image clarity, and model quality. Passing geometry checks does not prove that labels are correct.</p></article>
+        <article><h3 data-zh="容量与格式">Size and formats</h3><p data-zh="每版最多 5,000 个文件、512 MiB、20 万条标注。这是保护上限，不是性能承诺。暂不支持分割、OBB、3D 或车道线。">Per version: up to 5,000 files, 512 MiB, and 200,000 annotations. These are safety caps, not performance guarantees. No segmentation, OBB, 3D or lanes.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section faq">
+      <h2 data-zh="开始前的几个问题">Before you start</h2>
+      <details><summary data-zh="网页会上传我的数据吗？">Does the website upload my dataset?</summary><p data-zh="页面和截图从 GitHub Pages 加载。工具在浏览器内处理你选择的文件，没有数据上传、分析埋点或模型服务调用。GitHub 作为托管方可能记录网页访问。需要完全离线时，请下载 HTML 文件再打开。">The page and screenshots are served by GitHub Pages. The tool processes selected files in your browser, with no dataset upload, analytics or model API calls. GitHub may log website visits as the hosting provider. Download the HTML for fully offline use.</p></details>
+      <details><summary data-zh="在线示例和下载版有什么区别？">How does the online example differ from the download?</summary><p data-zh="使用同一套检查代码。在线入口自动加载合成示例；下载后的 HTML 默认是空工作区，也可以加载示例。当前 HTML 来自 main 分支；带版本号的历史便携包保留在 Releases。">Both use the same checking code. The online example starts with synthetic data; the downloaded HTML starts empty and also includes the example. The current HTML is built from main; versioned portable packages remain in Releases.</p><a href="https://github.com/jinjinhong/labeldelta/releases/tag/v0.1.0" data-zh="下载 v0.1.0 便携包">Download the v0.1.0 portable package</a></details>
+      <details><summary data-zh="可以直接给出“验收通过”吗？">Can it certify that an annotation batch is correct?</summary><p data-zh="不能。框匹配基于路径和 IoU 的启发式方法，拥挤场景或大幅位移可能匹配不准。请同时查看跳过项、源数据错误和原图，再依据你的标注规范作决定。">No. Matching uses relative paths and a greedy IoU heuristic. Crowded scenes or large box movements can match imperfectly. Review skipped items, source errors and the images against your annotation rules.</p></details>
+    </section>
+
+    <section id="feedback" class="feedback-band"><div class="wrap feedback-inner"><div><p class="eyebrow" data-zh="把下一版做在真正需要的地方">HELP SHAPE THE NEXT VERSION</p><h2 data-zh="试过自己的数据后，告诉我卡在哪里。">Tried your own data? Tell me where it got stuck.</h2><p data-zh="哪一步节省了操作？哪一步没能完成？下一次你还会不会用？反馈通过公开 GitHub Issue 提交，需要 GitHub 账号。">What saved a step? What blocked you? Would you use it on the next revision? Feedback opens a public GitHub issue and requires a GitHub account.</p><p class="small" data-zh="请用合成样例描述问题，不要提交公司图片、客户数据或私有路径。">Use synthetic reproductions. Please leave out company images, customer data and private paths.</p></div><a class="button primary" href="https://github.com/jinjinhong/labeldelta/issues/new?template=trial-feedback.yml" data-zh="反馈一次实际试用">Share a real trial</a></div></section>
+  </main>
+  <footer class="wrap footer"><div><strong>LabelDelta</strong><span data-zh="免费开源 · MIT · 预览版">Free and open source · MIT · Preview</span></div><div class="footer-links"><a href="https://github.com/jinjinhong/labeldelta/blob/main/docs/PRIVACY.md" data-zh="数据处理说明">Privacy</a><a href="https://github.com/jinjinhong/labeldelta/issues/new?template=bug-report.yml" data-zh="报告问题">Report a bug</a><a href="https://github.com/jinjinhong/labeldelta">Source</a></div></footer>
+</body>
+</html>

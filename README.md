@@ -1,8 +1,16 @@
 # LabelDelta
 
-**Offline COCO / YOLO detection dataset audit and annotation version comparison.**
+**Review revised COCO / YOLO detection annotations, offline.**
 
-双击一个 HTML 文件，检查标注数据、查看版本变化、导出报告。无需安装 Python、Node、数据库或服务器。
+Received a revised annotation batch? Compare it with the baseline, inspect box and class changes, check structural and geometry issues, and export a report for follow-up.
+
+收到返工标注后，核对改了哪些框、哪些类别，以及是否新增越界等问题。双击一个 HTML 文件即可使用，无需安装环境或上传数据。
+
+**[Try the example / 直接试用](https://jinjinhong.github.io/labeldelta/app.html?lang=en#demo)** · **[中文介绍与案例](https://jinjinhong.github.io/labeldelta/?lang=zh)** · **[Download offline HTML / 下载离线版](https://jinjinhong.github.io/labeldelta/LabelDelta.html)**
+
+The online example automatically audits two synthetic versions and opens their comparison. No registration or files needed. The current HTML is built from `main`; versioned packages remain available in Releases.
+
+**A case you can verify:** the built-in example has **4 changes and 1 out-of-bounds error in B**. Review a 10 px box movement, a class change, an added box and an added image. [Follow the annotation rework walkthrough / 标注返工复核案例](docs/REWORK_REVIEW.md).
 
 ## Demo / 动画演示
 
@@ -13,6 +21,8 @@
 Recorded from the actual offline app using **synthetic images and annotations**. This demonstrates structure and geometry checks, not semantic label verification. [View a static screenshot / 查看静态截图](docs/images/overview.png).
 
 ## Start / 开始
+
+For a first look, [open the synthetic example](https://jinjinhong.github.io/labeldelta/app.html?lang=en#demo). To review your own files offline, download the current standalone HTML above or use the versioned package below.
 
 **[Download v0.1.0 / 下载预览版](https://github.com/jinjinhong/labeldelta/releases/tag/v0.1.0)**
 
@@ -29,7 +39,7 @@ If you cloned or downloaded this source repository, open `dist/LabelDelta.html` 
 - Find malformed records, duplicate IDs, invalid categories, missing/corrupt images, dimension mismatches, out-of-bounds boxes and byte-identical images.
 - Compare versions by image path and semantic class name. Review additions, removals, moved boxes and changed classes with side-by-side overlays.
 - Export standalone HTML, machine-readable JSON and spreadsheet-friendly CSV.
-- All processing is local and read-only. No accounts, backend, analytics, cloud model or API key. UI available in Chinese and English.
+- Dataset processing is local and read-only. No accounts, dataset backend, analytics, cloud model or API key. UI available in Chinese and English. The public website loads from GitHub Pages; the downloaded HTML runs offline. [Data handling](docs/PRIVACY.md).
 
 This is **v0.1.0 preview**. It does not infer semantic annotation correctness, missed objects, blur, model accuracy or dataset readiness. It does not edit your labels. No actual checkout or revenue has been verified.
 
@@ -69,8 +79,11 @@ Browser tests default to `/usr/bin/google-chrome`. Set `LABELDELTA_BROWSER` to a
 
 To regenerate the README animation, install FFmpeg and run `node scripts/record-demo.cjs` with the development dependencies available. It captures the real offline UI using only the built-in synthetic example and writes `docs/images/demo.gif`.
 
+`npm run build:site` builds the public project page into `_site/`, copying an explicit list of public assets and the current standalone app. `npm run test:site` verifies the entry page, direct demo, report export, download, mobile layout and absence of dataset uploads using a temporary local server. GitHub Actions deploys `_site/` to GitHub Pages when website or application sources change. See [website maintenance](docs/WEBSITE.md).
+
 ## Documentation
 
+- [Annotation rework walkthrough / 标注返工复核案例](docs/REWORK_REVIEW.md)
 - [使用说明](docs/USER_GUIDE.md)
 - [Architecture and data flow](docs/ARCHITECTURE.md)
 - [Research and product selection](docs/RESEARCH.md)
@@ -82,4 +95,6 @@ MIT licensed. A paid distribution may charge for convenience and supporting deve
 
 ## Feedback
 
-[Report a bug or suggest an improvement](https://github.com/jinjinhong/labeldelta/issues). Include your browser, format and a minimal synthetic reproduction. Please do not upload proprietary datasets or private images to public issues.
+[Share a real trial / 反馈实际试用](https://github.com/jinjinhong/labeldelta/issues/new?template=trial-feedback.yml): what did you need to review, could you finish, what saved a step, and would you use it again?
+
+[Report a bug / 报告问题](https://github.com/jinjinhong/labeldelta/issues/new?template=bug-report.yml). Include your browser, format and a minimal synthetic reproduction. These are public GitHub issues and require a GitHub account. Please do not upload proprietary datasets, private images or internal paths. No feedback is submitted automatically.

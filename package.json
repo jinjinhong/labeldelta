@@ -5,8 +5,10 @@
   "description": "Offline object-detection dataset audit and annotation comparison",
   "scripts": {
     "build": "node scripts/build.cjs",
+    "build:site": "node scripts/build-site.cjs",
     "test": "node --test tests/core.test.cjs",
     "test:browser": "node tests/browser.cjs",
+    "test:site": "node tests/site.cjs",
     "package": "python3 scripts/package.py"
   },
   "devDependencies": { "playwright": "1.58.2" }

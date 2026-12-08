@@ -334,6 +334,8 @@ window.LabelDeltaDemo = async function () {
   };
   const CHANGES = {'class-removed':'删除类别','class-added':'新增类别','comparison-skipped':'跳过对比','image-added':'新增图片','image-removed':'删除图片','image-bytes-changed':'图片内容变化','box-and-class-changed':'框与类别变化','class-changed':'类别变化','box-moved':'框坐标变化','box-removed':'删除框','box-added':'新增框'};
   let lang = 'zh'; try { lang = localStorage.getItem('labeldelta-language') || 'zh'; } catch (_) {} if (!['zh','en'].includes(lang)) lang = 'zh';
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  if (['zh', 'en'].includes(requestedLanguage)) lang = requestedLanguage;
   const t = k => TEXT[k] ? TEXT[k][lang === 'zh' ? 0 : 1] : k;
   const slots = { A: fresh(), B: fresh() };
   let activeTab = 'overview', diff = null, issuePage = 0, changePage = 0, busy = false, cancelled = false, workerJob = null, previewSerial = 0;
@@ -496,7 +498,17 @@ window.LabelDeltaDemo = async function () {
     renderCards(); renderMetrics(); renderIssues(); renderChanges(); controls();
   }
   function changeTab(name) { activeTab=name; $$('.tab').forEach(el=>el.hidden=el.id!=='tab-'+name); $$('.nav').forEach(el=>el.classList.toggle('active',el.dataset.tab===name)); $('#page-title').textContent=t(name); }
-  function language() { document.documentElement.lang=lang==='zh'?'zh-CN':'en'; $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n)); $$('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder)); $('#language').textContent=lang==='zh'?'English':'中文'; renderGuide(); render(); changeTab(activeTab); }
+  function language() {
+    document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+    $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+    $$('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));
+    $('#language').textContent=lang==='zh'?'English':'中文';
+    if (/^https?:$/.test(location.protocol)) {
+      $('[data-i18n="localCopy"]').textContent=lang==='zh'?'页面从网站加载，所选文件仅在浏览器中处理，不会上传。离线使用可下载 HTML。':'The page loads from a website. Selected files are processed in your browser without uploads. Download the HTML for offline use.';
+      $('[data-i18n="offline"]').textContent=lang==='zh'?'浏览器本地处理':'Processed in your browser';
+    }
+    renderGuide(); render(); changeTab(activeTab);
+  }
   async function preview(path, selected) {
     const serial=++previewSerial;
     $('#preview-title').textContent=path;
@@ -531,7 +543,10 @@ window.LabelDeltaDemo = async function () {
   $('#export-csv').onclick=()=>{const rows=['A','B'].flatMap(name=>(slots[name].result?.issues||[]).map(i=>({dataset:name,...i})));download(C.csv(rows,['dataset','severity','code','file','detail','annotation']),'labeldelta-issues.csv','text/csv;charset=utf-8');};
   function exportDiff(){if(diff)download(C.csv(diff.changes,['type','path','detail','before','after','iou']),'labeldelta-changes.csv','text/csv;charset=utf-8');}
   $('#export-diff').onclick=$('#export-diff-2').onclick=exportDiff;
-  $('#load-demo').onclick=()=>task(async()=>{setProgress(t('demo'));const demo=await window.LabelDeltaDemo();guard();selectEntries('A',demo.A);selectEntries('B',demo.B);slots.A.label='A · Synthetic baseline';slots.B.label='B · Synthetic candidate';await audit('A');await audit('B');await comparison();notify(t('demoDone'));});
+  function loadDemo(openComparison = false) {
+    return task(async()=>{setProgress(t('demo'));const demo=await window.LabelDeltaDemo();guard();selectEntries('A',demo.A);selectEntries('B',demo.B);slots.A.label='A · Synthetic baseline';slots.B.label='B · Synthetic candidate';await audit('A');await audit('B');await comparison();if(openComparison)changeTab('compare');notify(t('demoDone'));});
+  }
+  $('#load-demo').onclick=()=>loadDemo();
   $('#run-compare').onclick=()=>task(async()=>{await comparison();notify(t('compareDone'));});
   $('#cancel').onclick=()=>{cancelled=true;workerJob?.cancel();};
   $('#language').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('labeldelta-language',lang);}catch(_){}language();};
@@ -542,6 +557,9 @@ window.LabelDeltaDemo = async function () {
   $('#close-preview').onclick=()=>{previewSerial++;$('#preview-dialog').close();};
   $('#preview-dialog').addEventListener('close',()=>{previewSerial++;});
   language();
+  // Explicit entry point for the public example; ordinary opens stay empty.
+  // Run once on initial load so changing a hash cannot replace imported work.
+  if (location.hash === '#demo') loadDemo(true);
 })();
 
 </script>
